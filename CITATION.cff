@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper below."
+title: "cjk-resource-analysis"
+type: software
+authors:
+  - family-names: Choi
+    given-names: Dasol
+  - family-names: Lee
+    given-names: DongGeon
+  - family-names: Yoon
+    given-names: Dokyoon
+  - family-names: Song
+    given-names: Youngsook
+repository-code: "https://github.com/songys/cjk-resource-analysis"
+preferred-citation:
+  type: conference-paper
+  title: "CJK Representation across arXiv Papers, Hugging Face Datasets, and Models"
+  authors:
+    - family-names: Choi
+      given-names: Dasol
+    - family-names: Lee
+      given-names: DongGeon
+    - family-names: Yoon
+      given-names: Dokyoon
+    - family-names: Song
+      given-names: Youngsook
+  collection-title: "Proceedings of PACLIC 2026"
+  year: 2026
+  status: in-press

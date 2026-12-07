@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+.venv/
+
+# Fresh collection runs; preserve the archived data/source and data/final files.
+/data/new_crawl/
+/scripts/model_meta_*.jsonl
+/scripts/model_ids_*.json

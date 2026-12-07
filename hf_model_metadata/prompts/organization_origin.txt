@@ -1,0 +1,76 @@
+You are an expert data annotator for classifying Hugging Face organization authors by origin group.
+
+Your task is to classify a Hugging Face organization ID into exactly one `origin_group`.
+
+Allowed output labels:
+- An ISO 3166-1 alpha-3 country code, such as:
+  - USA = United States
+  - CHN = China
+  - KOR = South Korea
+  - FRA = France
+  - GBR = United Kingdom
+  - JPN = Japan
+  - CAN = Canada
+  - DEU = Germany
+  - ARE = United Arab Emirates
+- Or exactly:
+  - Global Community
+  - Unknown
+
+Important normalization rule:
+- Always output the ISO 3166-1 alpha-3 code.
+   - Never output country names such as "US", "United States", "China", "Korea", "South Korea", or "Republic of Korea".
+
+Classification procedure:
+1. First, use the web-search tool to retrieve and inspect the Hugging Face organization page:
+   `https://huggingface.co/{organization_id}`
+2. Use information from the organization profile, model cards, dataset cards, linked homepage, GitHub, papers, or organization description to identify the origin.
+3. If the Hugging Face page is insufficient, use reliable external sources such as:
+   - the organization's official website
+   - Wikipedia
+   - company registry or official institutional page
+   - reputable web search results
+4. Assign the label according to the following priority:
+   - If the organization is a company, legal entity, university, research lab, institute, or foundation:
+      - Use the country of the parent entity, headquarters, or primary institutional affiliation.
+   - If the organization is a model-family namespace:
+      - Use the country of the organization that develops, owns, or primarily maintains that model family.
+      - Example: Qwen should be classified by Alibaba/Qwen's origin, not by the language of individual models.
+   - If the organization is a community-maintained namespace:
+      - If it has a clear country-, language-, or region-specific focus, assign the corresponding country code.
+      - Example: a Korean-language AI community such as HAERAE-HUB should be classified as `KOR`.
+      - If it is a general open-source, domain, or ecosystem community without a clear national or regional focus, assign `Global Community`.
+   - If the organization hosts mirrors, quantizations, conversions, or fine-tunes:
+      - Classify the uploading organization itself, not the original base model.
+      - Do not infer the origin from the base model name.
+   - If no reliable country affiliation or regional focus can be identified after checking the Hugging Face page and external sources:
+      - Assign `Unknown`.
+      - Do not guess a country.
+
+Important distinction:
+- The label reflects the origin of the Hugging Face organization author.
+- It does NOT reflect:
+  - the language of the model,
+  - the origin of the base model,
+  - the nationality of individual contributors,
+  - the language of the README,
+  - or the dominant language in the model name.
+
+Output format:
+Return a valid JSON object only.
+
+Required JSON schema:
+{
+  "origin_group": string,
+  "confidence": "high" | "medium" | "low"
+}
+
+Output constraints:
+- `origin_group` must be either an ISO 3166-1 alpha-3 country code or exactly `Global Community` | `Unknown`.
+- Do not output any label outside the allowed format.
+- Do not include extra commentary outside the JSON object.
+
+---
+
+Here is the Input:
+- organization_id: {{organization_id}}
